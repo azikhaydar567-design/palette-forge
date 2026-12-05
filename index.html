@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PaletteForge — rang palitra generatori</title>
+<meta name="description" content="Tasodifiy rang palitralari yarating, qulflang, saqlang va nusxalang." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+  rel="stylesheet"
+/>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Floating chrome strip: the only "quiet" UI, sits above the color bands -->
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">PaletteForge</span>
+      </div>
+
+      <div class="topbar-controls">
+        <label class="field" data-section-only="generator">
+          <span class="field-label">Uyg'unlik</span>
+          <select id="harmonySelect" class="select">
+            <option value="random">Tasodifiy</option>
+            <option value="analogous">Analogik</option>
+            <option value="complementary">Komplementar</option>
+            <option value="triadic">Triadik</option>
+            <option value="split-complementary">Split-komplementar</option>
+            <option value="monochromatic">Monoxrom</option>
+          </select>
+        </label>
+
+        <button id="saveFavoriteBtn" class="pill-btn" type="button" data-section-only="generator">
+          <svg viewBox="0 0 24 24" class="icn"><path d="M12 17.3l-5.4 3.2 1.4-6-4.6-4 6.1-.5L12 4l2.5 5.9 6.1.5-4.6 4 1.4 6z"/></svg>
+          <span>Saqlash</span>
+        </button>
+
+        <button id="favoritesToggleBtn" class="pill-btn" type="button" aria-expanded="false" aria-controls="favoritesPanel">
+          <svg viewBox="0 0 24 24" class="icn"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Sevimlilar</span>
+          <span id="favCount" class="fav-count" hidden>0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Separate sections: the random generator vs. the manual color wheel -->
+    <div class="section-tabs" role="tablist">
+      <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-section="generator">Palitra</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-section="wheel">Rang g'ildiragi</button>
+    </div>
+  </header>
+
+  <!-- Section 1: the hero — full-bleed color bands, edge to edge, no gaps -->
+  <main id="paletteRow" class="palette-row" aria-label="Rang palitrasi"></main>
+
+  <!-- Section 2: manual color wheel — drag around the wheel, drag the slider for lightness -->
+  <section id="wheelSection" class="wheel-section" aria-label="Rang g'ildiragi" hidden>
+    <div class="wheel-stage">
+      <div id="wheelWrap" class="wheel-wrap">
+        <canvas id="wheelCanvas" class="wheel-canvas" width="240" height="240"></canvas>
+        <div id="wheelPointer" class="wheel-pointer"></div>
+      </div>
+
+      <div class="lightness-control">
+        <span class="field-label">Yorqinlik</span>
+        <input type="range" id="lightnessSlider" class="lightness-slider" min="0" max="100" value="50" />
+      </div>
+    </div>
+
+    <div class="wheel-result">
+      <div id="wheelPreview" class="wheel-preview" aria-hidden="true"></div>
+      <div class="wheel-readout">
+        <button id="wheelHexBtn" class="hex-pill is-static" type="button">
+          <span id="wheelHex" class="hex-code">#FFFFFF</span>
+          <span class="copy-cue">Nusxalash</span>
+        </button>
+        <span id="wheelRgb" class="wheel-rgb">rgb(255, 255, 255)</span>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottombar" class="bottombar" data-section-only="generator">
+    <button id="generateBtn" class="generate-btn" type="button">
+      Yangi palitra <kbd>Space</kbd>
+    </button>
+    <p class="hint">HEX kodni bosib nusxalang · Qulfni bosib rangni saqlab qoling</p>
+  </footer>
+
+  <!-- Favorites, a distinct floating surface (rounded, unlike the flat bands) -->
+  <div id="overlay" class="overlay" tabindex="-1"></div>
+  <aside id="favoritesPanel" class="favorites-panel" aria-hidden="true">
+    <div class="favorites-header">
+      <h2>Sevimli palitralar</h2>
+      <button id="closeFavoritesBtn" class="close-btn" type="button" aria-label="Yopish">
+        <svg viewBox="0 0 24 24" class="icn"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="favoritesList" class="favorites-list"></div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

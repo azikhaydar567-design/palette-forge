@@ -1,0 +1,810 @@
+/* =========================================================================
+   PaletteForge — design tokens
+   Principle: the generated colors are the only thing allowed visual
+   intensity. All chrome stays quiet off-white/ink, and borrows a single
+   accent live from whatever palette is on screen (--accent-live).
+   Flat, 0-radius color bands vs. rounded floating chrome is deliberate —
+   radius encodes "this is content" vs "this is UI", not decoration.
+   ========================================================================= */
+
+:root {
+  --paper: #f7f6f3;
+  --paper-glass: rgba(247, 246, 243, 0.72);
+  --ink: #1c1b1a;
+  --ink-soft: rgba(28, 27, 26, 0.62);
+  --line: #e3e1dc;
+  --surface: #ffffff;
+  --danger: #c4443a;
+  --accent-live: #1c1b1a; /* overwritten by JS from the current palette */
+
+  --radius-chrome: 14px;
+  --radius-pill: 999px;
+  --radius-panel: 22px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed-band: 0.55s;
+  --speed-ui: 0.25s;
+
+  --font-ui: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed-band: 0.01s;
+    --speed-ui: 0.01s;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-live);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------
+   Topbar — a slim floating strip of calm chrome
+   --------------------------------------------------------------------- */
+
+.topbar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--paper-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  z-index: 20;
+  position: relative;
+}
+
+.topbar-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Section switcher — the two halves of the tool: random generator vs. wheel */
+.section-tabs {
+  align-self: center;
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  transition: background var(--speed-ui) var(--ease), color var(--speed-ui) var(--ease);
+}
+
+.tab-btn:hover {
+  color: var(--ink);
+}
+
+.tab-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--accent-live);
+  transform: rotate(45deg);
+  transition: background var(--speed-band) var(--ease);
+  flex: 0 0 auto;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chrome);
+  padding: 7px 12px;
+}
+
+.field-label {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.select {
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+}
+
+.select:focus-visible {
+  outline-offset: 2px;
+}
+
+.pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color var(--speed-ui) var(--ease), transform var(--speed-ui) var(--ease);
+  position: relative;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent-live);
+}
+
+.pill-btn:active {
+  transform: scale(0.96);
+}
+
+.icn {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  flex: 0 0 auto;
+}
+
+.fav-count {
+  background: var(--accent-live);
+  color: var(--paper);
+  font-size: 0.7rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+  transition: background var(--speed-band) var(--ease);
+}
+
+/* ---------------------------------------------------------------------
+   The hero — full-bleed color bands. No radius, no gap, no shadow:
+   color against color is the only divider between them.
+   --------------------------------------------------------------------- */
+
+.palette-row {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+}
+
+.palette-row[hidden],
+.wheel-section[hidden],
+.bottombar[hidden] {
+  display: none;
+}
+
+.swatch {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 18px;
+  transition: background-color var(--speed-band) var(--ease);
+  min-width: 0;
+}
+
+.swatch.is-changing {
+  animation: band-pulse var(--speed-band) var(--ease);
+}
+
+@keyframes band-pulse {
+  0% {
+    filter: brightness(1.18) saturate(0.85);
+  }
+  100% {
+    filter: brightness(1) saturate(1);
+  }
+}
+
+.lock-btn {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  opacity: 0.5;
+  transition: opacity var(--speed-ui) var(--ease), background var(--speed-ui) var(--ease), transform var(--speed-ui) var(--ease);
+}
+
+.swatch:hover .lock-btn,
+.swatch:focus-within .lock-btn,
+.lock-btn:focus-visible {
+  opacity: 1;
+}
+
+.lock-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lock-btn .icon-open {
+  display: block;
+}
+.lock-btn .icon-closed {
+  display: none;
+}
+
+.swatch.is-locked .lock-btn {
+  opacity: 1;
+  background: var(--ink);
+  color: var(--paper);
+}
+.swatch.is-locked .lock-btn .icon-open {
+  display: none;
+}
+.swatch.is-locked .lock-btn .icon-closed {
+  display: block;
+}
+
+.hex-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  transition: transform var(--speed-ui) var(--ease), background var(--speed-ui) var(--ease);
+  max-width: 100%;
+}
+
+.hex-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.hex-pill:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.hex-code {
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.copy-cue {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------
+   Color wheel section — drag the wheel for hue/saturation, the slider
+   for lightness. The picked color stays flat/bordered like the bands
+   (it's content), everything around it is the usual quiet rounded chrome.
+   --------------------------------------------------------------------- */
+
+.wheel-section {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  padding: 30px 20px;
+  overflow-y: auto;
+}
+
+.wheel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.wheel-wrap {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  max-width: 68vw;
+  max-height: 68vw;
+  touch-action: none;
+}
+
+.wheel-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  cursor: crosshair;
+  box-shadow: 0 16px 34px rgba(28, 27, 26, 0.14);
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px rgba(28, 27, 26, 0.4), 0 4px 10px rgba(28, 27, 26, 0.3);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform 0.15s var(--ease);
+}
+
+.wheel-wrap.is-dragging .wheel-pointer {
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.lightness-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 240px;
+  max-width: 68vw;
+}
+
+.lightness-control .field-label {
+  white-space: nowrap;
+}
+
+.lightness-slider {
+  flex: 1 1 auto;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  outline: none;
+}
+
+.lightness-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(28, 27, 26, 0.3);
+}
+
+.lightness-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--ink);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(28, 27, 26, 0.3);
+}
+
+.lightness-slider::-moz-range-track {
+  height: 14px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+}
+
+.wheel-result {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.wheel-preview {
+  width: 84px;
+  height: 84px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  transition: background-color 0.1s linear;
+}
+
+.wheel-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.hex-pill.is-static {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  backdrop-filter: none;
+}
+
+.wheel-rgb {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  padding-left: 4px;
+}
+
+/* ---------------------------------------------------------------------
+   Bottom bar
+   --------------------------------------------------------------------- */
+
+.bottombar {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 20px 20px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  z-index: 10;
+}
+
+.generate-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 13px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: transform var(--speed-ui) var(--ease), background var(--speed-band) var(--ease);
+}
+
+.generate-btn:hover {
+  background: var(--accent-live);
+}
+
+.generate-btn:active {
+  transform: scale(0.97);
+}
+
+.generate-btn kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------
+   Favorites panel — a distinct rounded surface, floating over everything
+   --------------------------------------------------------------------- */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(28, 27, 26, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--speed-ui) var(--ease);
+  z-index: 30;
+}
+
+.overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.favorites-panel {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 24px 60px rgba(28, 27, 26, 0.22);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(calc(100% + 24px));
+  transition: transform 0.4s var(--ease);
+  z-index: 31;
+  overflow: hidden;
+}
+
+.favorites-panel.is-open {
+  transform: translateX(0);
+}
+
+.favorites-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.favorites-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn .icn {
+  width: 14px;
+  height: 14px;
+  fill: none;
+}
+
+.favorites-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chrome);
+  padding: 10px;
+  background: var(--paper);
+}
+
+.favorite-swatches {
+  display: flex;
+  flex: 1 1 auto;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.favorite-swatches span {
+  flex: 1 1 0;
+}
+
+.favorite-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.favorite-actions button {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  transition: border-color var(--speed-ui) var(--ease), color var(--speed-ui) var(--ease);
+}
+
+.favorite-actions button:hover {
+  border-color: var(--accent-live);
+}
+
+.favorite-actions .delete-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.favorite-actions .icn {
+  width: 15px;
+  height: 15px;
+  fill: none;
+}
+
+.empty-state {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  text-align: center;
+  padding: 30px 10px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------------
+   Toast
+   --------------------------------------------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 16px);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--speed-ui) var(--ease), transform var(--speed-ui) var(--ease);
+  z-index: 40;
+  box-shadow: 0 14px 30px rgba(28, 27, 26, 0.25);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------------------------------------------------------------------
+   Responsive — bands stack vertically, chrome tightens up
+   --------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .topbar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .topbar-main {
+    row-gap: 10px;
+  }
+
+  .topbar-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .field {
+    flex: 1 1 auto;
+  }
+
+  .pill-btn span {
+    display: none;
+  }
+
+  .pill-btn {
+    padding: 9px 12px;
+  }
+
+  .palette-row {
+    flex-direction: column;
+  }
+
+  .swatch {
+    padding: 10px;
+  }
+
+  .lock-btn {
+    top: 10px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .bottombar {
+    padding: 12px 16px 16px;
+  }
+
+  .generate-btn kbd {
+    display: none;
+  }
+
+  .favorites-panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: 72vh;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+    transform: translateY(100%);
+  }
+
+  .favorites-panel.is-open {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 420px) {
+  .field-label {
+    display: none;
+  }
+}
